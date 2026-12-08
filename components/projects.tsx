@@ -86,7 +86,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             <Tag key={tag}>{tag}</Tag>
           ))}
         </div>
-        {(project.liveUrl || project.repoUrl) && (
+        {(project.liveUrl || project.repoUrl || project.apiRepoUrl) && (
           <div
             className="ff-mono"
             style={{
@@ -100,7 +100,13 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             }}
           >
             {project.liveUrl && <ProjectLink href={project.liveUrl} label="Live demo" />}
-            {project.repoUrl && <ProjectLink href={project.repoUrl} label="GitHub" />}
+            {project.repoUrl && (
+              <ProjectLink
+                href={project.repoUrl}
+                label={project.apiRepoUrl ? "Frontend repo" : "GitHub"}
+              />
+            )}
+            {project.apiRepoUrl && <ProjectLink href={project.apiRepoUrl} label="API repo" />}
           </div>
         )}
       </div>

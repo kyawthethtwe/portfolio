@@ -2,6 +2,7 @@ import Image from "next/image";
 import { hero, site } from "@/lib/content";
 
 const socialLinks = [
+  { label: "Résumé", href: site.resume },
   { label: "GitHub", href: site.github },
   { label: "LinkedIn", href: site.linkedin },
 ];

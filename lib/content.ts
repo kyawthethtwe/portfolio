@@ -4,6 +4,8 @@ export type Project = {
   tags: string[];
   liveUrl?: string;
   repoUrl?: string;
+  /** Separate backend repo. When set, repoUrl is labelled as the frontend. */
+  apiRepoUrl?: string;
 };
 
 export type ExperienceItem = {
@@ -50,6 +52,8 @@ export const site = {
   githubHandle: "github.com/kyawthethtwe",
   linkedin: "https://www.linkedin.com/in/kyaw-thet-htwe-856b59201/",
   linkedinHandle: "in/kyawthethtwe",
+  // Served from public/ — replace the PDF there to update it.
+  resume: "/resume/Resume.pdf",
 };
 
 const allNavLinks: NavLink[] = [
@@ -77,27 +81,29 @@ export const hero = {
     { label: "Languages", value: "Burmese, English" },
   ],
   // Long-form bio — not shown in the hero any more; kept for reuse.
-  bio: "I'm a fullstack developer in Bangkok, originally from Myanmar, building production systems all the way through — from the database schema, up through the user interface, out to AWS. My work tends toward the harder corners of the stack: real-time media over WebRTC and Mediasoup, eKYC pipelines, and multi-party document workflows. I like owning a feature from data model to the screen someone actually uses.",
+  bio: "I'm a fullstack developer in Bangkok, originally from Myanmar, building production systems all the way through — from the database schema, up through the user interface, out to AWS. My work tends toward the harder corners of the stack: real-time media over WebRTC and Mediasoup, identity verification, and multi-party document workflows. I like owning a feature from data model to the screen someone actually uses.",
   portrait: { src: "/profile.png", alt: "Portrait of Kyaw Thet Htwe" },
 };
 
 // ── Projects ─────────────────────────────────────────────────────────────────
 export const projectsIntro = "Personal — open source & live";
-// liveUrl / repoUrl are optional — a link only renders when it's set.
+// liveUrl / repoUrl / apiRepoUrl are optional — a link only renders when it's set.
 export const projects: Project[] = [
+  {
+    title: "Hongwang",
+    description:
+      "A room rental platform for Bangkok — map search near BTS/MRT, request or instant booking with Stripe payments, and a landlord dashboard. A Postgres exclusion constraint makes double bookings impossible, and BullMQ workers expire unpaid holds and send emails.",
+    tags: ["Next.js", "NestJS", "PostgreSQL", "PostGIS", "BullMQ", "Stripe"],
+    repoUrl: "https://github.com/kyawthethtwe/hongwang",
+  },
   {
     title: "Relist",
     description:
-      "A secondhand marketplace with user authentication, product catalog, cart, and wishlist — built fullstack, from schema to storefront.",
-    tags: ["Next.js", "TypeScript", "Express", "PostgreSQL"],
+      "A secondhand marketplace where anyone can buy and sell — Stripe checkout confirmed by webhooks, image uploads to Cloudinary, buyer and seller dashboards, order tracking with refunds, and an admin view of every transaction.",
+    tags: ["Next.js", "NestJS", "PostgreSQL", "TypeORM", "Stripe", "Cloudinary"],
     liveUrl: "https://she-liart.vercel.app/",
-    repoUrl: "https://github.com/kyawthethtwe/E-commerce",
-  },
-  {
-    title: "Room Rental Website",
-    description:
-      "A platform for searching, listing, and booking rooms and apartments — with filtering, listing management, and a booking flow.",
-    tags: ["Next.js", "TypeScript", "Node.js", "MongoDB"],
+    repoUrl: "https://github.com/kyawthethtwe/relist-web",
+    apiRepoUrl: "https://github.com/kyawthethtwe/relist-core",
   },
 ];
 
@@ -111,7 +117,7 @@ export const experience: ExperienceItem[] = [
     current: true,
     product: "Zurely",
     description:
-      " — a digital tenancy platform. I started on e-signing and identity verification, and now build across the whole product: the mobile app, the backend, and the staff portal that handles stamp duty, including OCR document checks and Biometric login.",
+      " — a digital tenancy platform. I build across the mobile app, the backend, and the web portal: the agreement engine with server-side PDF generation and multi-party signing, identity verification with OCR, liveness checks and face matching on AWS, and biometric login.",
     tags: [
       "TypeScript",
       "Node.js",
@@ -119,7 +125,7 @@ export const experience: ExperienceItem[] = [
       "Next.js",
       "Capacitor",
       "AWS Bedrock",
-      "face-api",
+      "AWS Rekognition",
       "Twilio",
     ],
   },
@@ -147,7 +153,7 @@ export const experience: ExperienceItem[] = [
     period: "Jan 2025 — Apr 2025",
     location: "Onsite · Thailand",
     description:
-      "Built responsive UI, hardened forms with React Hook Form + Zod, and integrated APIs via React Query.",
+      "Contributed to three projects, internal and client-facing — built responsive UI, hardened forms with React Hook Form + Zod, and integrated APIs via React Query, cutting manual fetching logic by ~30%.",
     tags: ["Next.js", "TypeScript", "Zustand", "React Query", "Tailwind", "Zod"],
   },
   {
@@ -203,6 +209,12 @@ export const contact = {
       label: "LinkedIn",
       value: "in/kyawthethtwe ↗",
       href: "https://www.linkedin.com/in/kyaw-thet-htwe-856b59201/",
+      external: true,
+    },
+    {
+      label: "Résumé",
+      value: "PDF, 1 page ↗",
+      href: site.resume,
       external: true,
     },
   ] as ContactLink[],
