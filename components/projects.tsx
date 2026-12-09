@@ -27,12 +27,7 @@ function ProjectLink({ href, label }: { href: string; label: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className="proj-link"
-      style={{
-        color: "var(--text)",
-        borderBottom: "1px solid var(--line)",
-        paddingBottom: 3,
-        transition: "color 0.25s ease, border-color 0.25s ease",
-      }}
+      style={{ paddingBottom: 3 }}
     >
       {label}
       <span style={{ color: "var(--faint)" }}> ↗</span>

@@ -15,6 +15,8 @@ export type ExperienceItem = {
   location: string;
   /** Highlighted product/lead name rendered in --text before the description. */
   product?: string;
+  /** Public page for the product (site or store listing). Turns the product name into a link. */
+  productUrl?: string;
   description: string;
   tags: string[];
   /** Current role — accent-colored date + timeline dot. */
@@ -116,6 +118,7 @@ export const experience: ExperienceItem[] = [
     location: "Remote · Malaysia",
     current: true,
     product: "Zurely",
+    productUrl: "https://zurely.my/",
     description:
       " — a digital tenancy platform. I build across the mobile app, the backend, and the web portal: the agreement engine with server-side PDF generation and multi-party signing, identity verification with OCR, liveness checks and face matching on AWS, and biometric login.",
     tags: [

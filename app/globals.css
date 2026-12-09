@@ -64,6 +64,12 @@ section {
 .nav-link:hover {
   color: var(--text);
 }
+/* Base look lives here, not inline, so the :hover rule below can override it. */
+.proj-link {
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
 .proj-link:hover {
   color: var(--accent);
   border-color: var(--accent);

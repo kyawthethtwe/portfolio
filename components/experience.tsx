@@ -117,7 +117,21 @@ function ExperienceRow({ job, last }: { job: ExperienceItem; last: boolean }) {
             color: "var(--muted)",
           }}
         >
-          {job.product && <span style={{ color: "var(--text)" }}>{job.product}</span>}
+          {job.product &&
+            (job.productUrl ? (
+              <a
+                href={job.productUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="proj-link"
+                style={{ paddingBottom: 1 }}
+              >
+                {job.product}
+                <span style={{ color: "var(--faint)" }}>&nbsp;↗</span>
+              </a>
+            ) : (
+              <span style={{ color: "var(--text)" }}>{job.product}</span>
+            ))}
           {job.description}
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: 18 }}>
